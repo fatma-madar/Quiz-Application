@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using QuizApplication.Helpers; // Important for accessing DBConnection and Session
 using System.Data.SqlClient;
 
 
@@ -14,126 +15,79 @@ namespace QuizApplication
 {
     public partial class LoginForm : Form
     {
-        private string selectedRole;
-        public LoginForm(string role)
+        public LoginForm()
         {
             InitializeComponent();
-
-            selectedRole = role;
-
-            FormHelper.KeepCentered(this, LoginPanel);
-
-            bool isStudent = (selectedRole == "Student");
-
-            lblRegister.Visible = isStudent;
-            lnkRegister.Visible = isStudent;
-
-        }
-
-        private void LoginForm_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void LoginPanel_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void lnkRegister_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            RegisterForm registerForm = new RegisterForm();
-
-            registerForm.FormClosed += (s, args) => this.Show();
-
-            this.Hide();
-            registerForm.Show();
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            string username = txtUsername.Text.Trim();
-            string password = txtPass.Text;
-
-            // Check empty fields
-            if (string.IsNullOrWhiteSpace(username) ||
-                string.IsNullOrWhiteSpace(password))
+            // 1. Validation - check if fields are filled
+            if (string.IsNullOrWhiteSpace(txtUsername.Text) || string.IsNullOrWhiteSpace(txtPassword.Text))
             {
-                MessageBox.Show("Please enter your username and password.");
+                MessageBox.Show("Please enter username and password.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            try
+            // 2. Database connection and check credentials
+            using (SqlConnection con = DBConnection.GetConnection())
             {
-                string storedHash;
-                string accountRole;
+                string query = "SELECT UserID, FullName, Role FROM Users WHERE Username = @Username AND PasswordHash = @Password";
 
-                using (SqlConnection con = DBConnection.GetConnection())
+                using (SqlCommand cmd = new SqlCommand(query, con))
                 {
-                    con.Open();
+                    cmd.Parameters.AddWithValue("@Username", txtUsername.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Password", txtPassword.Text);
 
-                    string query = @"
-                SELECT PasswordHash, Role
-                FROM Users
-                WHERE Username = @Username";
-
-                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    try
                     {
-                        cmd.Parameters.Add("@Username",
-                            SqlDbType.NVarChar, 50).Value = username;
-
+                        con.Open();
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            if (!reader.Read())
+                            if (reader.Read()) // if user found
                             {
-                                MessageBox.Show("Invalid username or password.");
-                                return;
+                                // 3. Store user data in Session
+                                Session.UserID = Convert.ToInt32(reader["UserID"]);
+                                Session.FullName = reader["FullName"].ToString();
+                                Session.Role = reader["Role"].ToString();
+                                Session.Username = txtUsername.Text.Trim();
+
+                                MessageBox.Show($"Welcome, {Session.FullName}!", "Login Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                                // 4. Route according to role
+                                if (Session.Role == "Admin")
+                                {
+                                    // AdminDashboardForm adminForm = new AdminDashboardForm();
+                                    // adminForm.Show();
+                                    // this.Hide();
+                                    MessageBox.Show("Admin Dashboard will open (under development by Fatima).", "Information");
+                                }
+                                else
+                                {
+                                    // StudentDashboardForm studentForm = new StudentDashboardForm();
+                                    // studentForm.Show();
+                                    // this.Hide();
+                                    MessageBox.Show("Student Dashboard will open (under development by Sara).", "Information");
+                                }
                             }
-
-                            storedHash = reader["PasswordHash"].ToString();
-                            accountRole = reader["Role"].ToString();
-                        }
+                            else
+                            {
+                                MessageBox.Show("Username or password is incorrect.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            }
+                        } // End of SqlDataReader using block
                     }
-                }
-
-                // Verify password
-                if (!PasswordHelper.VerifyPassword(password, storedHash))
-                {
-                    MessageBox.Show("Invalid username or password.");
-                    return;
-                }
-
-                // Verify selected portal
-                if (!string.Equals(accountRole, selectedRole,
-                    StringComparison.OrdinalIgnoreCase))
-                {
-                    MessageBox.Show("This account does not belong to the selected portal.");
-                    return;
-                }
-
-                if (selectedRole == "Admin")
-                {
-                    AdminDashboard admin = new AdminDashboard();
-
-                    admin.FormClosed += (s, args) =>
+                    catch (Exception ex)
                     {
-                        this.Show();
-                        txtUsername.Clear();
-                        txtPass.Clear();
-                    };
+                        MessageBox.Show("An error occurred while connecting: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                } // End of SqlCommand using block
+            } // End of SqlConnection using block
+        }
 
-                    admin.Show();
-                    this.Hide();
-                }
-                else if (selectedRole == "Student")
-                {
-                    // Student Dashboard will be connected here later
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Login error: " + ex.Message);
-            }
+        private void llblRegister_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            StudentDashboardForm registerForm = new StudentDashboardForm();
+            registerForm.ShowDialog();
         }
     }
 }
