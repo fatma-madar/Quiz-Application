@@ -41,7 +41,10 @@
             this.btnRegister = new System.Windows.Forms.Button();
             this.registerPanel = new System.Windows.Forms.Panel();
             this.lblCreateAccount = new System.Windows.Forms.Label();
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.lblInfo = new System.Windows.Forms.Label();
             this.registerPanel.SuspendLayout();
+            this.pnlHeader.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblFullName
@@ -49,7 +52,7 @@
             this.lblFullName.AutoSize = true;
             this.lblFullName.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFullName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(72)))), ((int)(((byte)(103)))));
-            this.lblFullName.Location = new System.Drawing.Point(118, 160);
+            this.lblFullName.Location = new System.Drawing.Point(118, 128);
             this.lblFullName.Name = "lblFullName";
             this.lblFullName.Size = new System.Drawing.Size(105, 25);
             this.lblFullName.TabIndex = 0;
@@ -60,7 +63,7 @@
             this.lblUsername.AutoSize = true;
             this.lblUsername.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(72)))), ((int)(((byte)(103)))));
-            this.lblUsername.Location = new System.Drawing.Point(125, 217);
+            this.lblUsername.Location = new System.Drawing.Point(125, 203);
             this.lblUsername.Name = "lblUsername";
             this.lblUsername.Size = new System.Drawing.Size(98, 25);
             this.lblUsername.TabIndex = 1;
@@ -71,7 +74,7 @@
             this.lblPass.AutoSize = true;
             this.lblPass.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPass.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(72)))), ((int)(((byte)(103)))));
-            this.lblPass.Location = new System.Drawing.Point(125, 274);
+            this.lblPass.Location = new System.Drawing.Point(125, 277);
             this.lblPass.Name = "lblPass";
             this.lblPass.Size = new System.Drawing.Size(91, 25);
             this.lblPass.TabIndex = 2;
@@ -82,7 +85,7 @@
             this.lblConfirmPass.AutoSize = true;
             this.lblConfirmPass.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblConfirmPass.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(72)))), ((int)(((byte)(103)))));
-            this.lblConfirmPass.Location = new System.Drawing.Point(86, 331);
+            this.lblConfirmPass.Location = new System.Drawing.Point(86, 345);
             this.lblConfirmPass.Name = "lblConfirmPass";
             this.lblConfirmPass.Size = new System.Drawing.Size(166, 25);
             this.lblConfirmPass.TabIndex = 3;
@@ -90,7 +93,7 @@
             // 
             // txtFullName
             // 
-            this.txtFullName.Location = new System.Drawing.Point(273, 146);
+            this.txtFullName.Location = new System.Drawing.Point(273, 114);
             this.txtFullName.Multiline = true;
             this.txtFullName.Name = "txtFullName";
             this.txtFullName.Size = new System.Drawing.Size(330, 51);
@@ -98,7 +101,7 @@
             // 
             // txtUsername
             // 
-            this.txtUsername.Location = new System.Drawing.Point(273, 203);
+            this.txtUsername.Location = new System.Drawing.Point(273, 189);
             this.txtUsername.Multiline = true;
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.Size = new System.Drawing.Size(330, 51);
@@ -106,17 +109,19 @@
             // 
             // txtPass
             // 
-            this.txtPass.Location = new System.Drawing.Point(273, 260);
+            this.txtPass.Location = new System.Drawing.Point(273, 263);
             this.txtPass.Multiline = true;
             this.txtPass.Name = "txtPass";
+            this.txtPass.PasswordChar = '*';
             this.txtPass.Size = new System.Drawing.Size(330, 51);
             this.txtPass.TabIndex = 6;
             // 
             // txtConfirmPass
             // 
-            this.txtConfirmPass.Location = new System.Drawing.Point(273, 317);
+            this.txtConfirmPass.Location = new System.Drawing.Point(273, 331);
             this.txtConfirmPass.Multiline = true;
             this.txtConfirmPass.Name = "txtConfirmPass";
+            this.txtConfirmPass.PasswordChar = '*';
             this.txtConfirmPass.Size = new System.Drawing.Size(330, 51);
             this.txtConfirmPass.TabIndex = 7;
             // 
@@ -185,11 +190,31 @@
             this.lblCreateAccount.AutoSize = true;
             this.lblCreateAccount.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCreateAccount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.lblCreateAccount.Location = new System.Drawing.Point(275, 35);
+            this.lblCreateAccount.Location = new System.Drawing.Point(275, 105);
             this.lblCreateAccount.Name = "lblCreateAccount";
-            this.lblCreateAccount.Size = new System.Drawing.Size(328, 38);
+            this.lblCreateAccount.Size = new System.Drawing.Size(0, 38);
             this.lblCreateAccount.TabIndex = 11;
-            this.lblCreateAccount.Text = "Create Student Account";
+            // 
+            // pnlHeader
+            // 
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
+            this.pnlHeader.Controls.Add(this.lblInfo);
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Size = new System.Drawing.Size(890, 100);
+            this.pnlHeader.TabIndex = 13;
+            // 
+            // lblInfo
+            // 
+            this.lblInfo.AutoSize = true;
+            this.lblInfo.Font = new System.Drawing.Font("Tahoma", 20F, System.Drawing.FontStyle.Bold);
+            this.lblInfo.ForeColor = System.Drawing.Color.White;
+            this.lblInfo.Location = new System.Drawing.Point(233, 28);
+            this.lblInfo.Name = "lblInfo";
+            this.lblInfo.Size = new System.Drawing.Size(423, 41);
+            this.lblInfo.TabIndex = 0;
+            this.lblInfo.Text = "Create Student Account";
             // 
             // RegisterForm
             // 
@@ -197,6 +222,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(236)))));
             this.ClientSize = new System.Drawing.Size(890, 645);
+            this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.registerPanel);
             this.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
@@ -206,6 +232,8 @@
             this.Load += new System.EventHandler(this.RegisterForm_Load);
             this.registerPanel.ResumeLayout(false);
             this.registerPanel.PerformLayout();
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -225,5 +253,7 @@
         private System.Windows.Forms.Button btnRegister;
         private System.Windows.Forms.Panel registerPanel;
         private System.Windows.Forms.Label lblCreateAccount;
+        private System.Windows.Forms.Panel pnlHeader;
+        private System.Windows.Forms.Label lblInfo;
     }
 }

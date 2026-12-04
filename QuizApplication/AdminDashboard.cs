@@ -9,19 +9,20 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
 
-
 namespace QuizApplication
 {
     public partial class AdminDashboard : Form
     {
-        
-        private void LayoutMainPanel()//نوسيط الmain panel
+
+        // Centers the main panel horizontally and positions it below the header
+        private void LayoutMainPanel()
         {
             pnlMain.Left = (this.ClientSize.Width - pnlMain.Width) / 2;
             pnlMain.Top = pnlHeader.Bottom + 10;
         }
 
-        private void LoadQuestions() //عرض الاسئلة في الداتا جريد فيو
+        // Retrieves all questions from the database and displays them in the DataGridView
+        private void LoadQuestions()
         {
             try
             {
@@ -46,9 +47,11 @@ namespace QuizApplication
             }
         }
 
-        private int selectedQuestionID = -1;//عدم تحديد اي سؤال عن فتح الشاشة
+        // Tracks the currently selected question ID for update or delete operations
+        private int selectedQuestionID = -1;
 
-        private void ClearFields()//تصفية الحقول
+        // Resets all input fields and the correct option dropdown to their default state
+        private void ClearFields()
         {
             txtQuestion.Clear();
             txtOptionA.Clear();
@@ -58,11 +61,13 @@ namespace QuizApplication
 
             cmbCorrectOption.SelectedIndex = -1;
         }
+
         public AdminDashboard()
         {
             InitializeComponent();
             LayoutMainPanel();
 
+            // Recalculates the panel position whenever the form is resized
             this.Resize += delegate
             {
                 LayoutMainPanel();
@@ -74,54 +79,16 @@ namespace QuizApplication
 
         }
 
+        // Loads the questions list when the dashboard form is first displayed
         private void AdminDashboard_Load(object sender, EventArgs e)
         {
             LoadQuestions();
         }
 
-        private void lblDashboard_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox3_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pnlMain_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void txtQuestion_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtOptionA_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtOptionB_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtOptionC_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void cmbCorrectOption_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
+        // Validates the input fields and inserts a new question into the database
         private void btnAddQues_Click(object sender, EventArgs e)
         {
-            // 1. التحقق من الحقول
+            // Ensure all question and option text fields are filled
             if (string.IsNullOrWhiteSpace(txtQuestion.Text) ||
                 string.IsNullOrWhiteSpace(txtOptionA.Text) ||
                 string.IsNullOrWhiteSpace(txtOptionB.Text) ||
@@ -132,14 +99,13 @@ namespace QuizApplication
                 return;
             }
 
-            // 2. التحقق من اختيار الإجابة الصحيحة
+            // Ensure a correct option has been selected from the dropdown
             if (cmbCorrectOption.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select the correct answer.");
                 return;
             }
 
-            // 3. حفظ السؤال في قاعدة البيانات
             try
             {
                 using (SqlConnection con = DBConnection.GetConnection())
@@ -165,7 +131,7 @@ namespace QuizApplication
 
                 MessageBox.Show("Question added successfully!");
 
-                // 4. تفريغ الحقول
+                // Clear the input fields for the next entry
                 txtQuestion.Clear();
                 txtOptionA.Clear();
                 txtOptionB.Clear();
@@ -181,22 +147,24 @@ namespace QuizApplication
             LoadQuestions();
         }
 
+        // Resets the selected question ID and clears the input fields
         private void btnClearQues_Click(object sender, EventArgs e)
         {
             selectedQuestionID = -1;
             ClearFields();
         }
 
+        // Validates the input and updates the selected question in the database
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            // التأكد من اختيار سؤال
+            // Ensure a question has been selected from the grid
             if (selectedQuestionID == -1)
             {
                 MessageBox.Show("Please select a question to update.");
                 return;
             }
 
-            // التأكد من تعبئة جميع الحقول
+            // Ensure all question and option text fields are filled
             if (string.IsNullOrWhiteSpace(txtQuestion.Text) ||
                 string.IsNullOrWhiteSpace(txtOptionA.Text) ||
                 string.IsNullOrWhiteSpace(txtOptionB.Text) ||
@@ -207,7 +175,7 @@ namespace QuizApplication
                 return;
             }
 
-            // التأكد من اختيار الإجابة الصحيحة
+            // Ensure a correct option has been selected from the dropdown
             if (cmbCorrectOption.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select the correct answer.");
@@ -245,10 +213,9 @@ namespace QuizApplication
 
                 MessageBox.Show("Question updated successfully!");
 
-                // تحديث القائمة
+                // Refresh the questions list and reset the form
                 LoadQuestions();
 
-                // إلغاء تحديد السؤال وتفريغ الحقول
                 selectedQuestionID = -1;
                 ClearFields();
             }
@@ -259,6 +226,7 @@ namespace QuizApplication
 
         }
 
+        // Confirms with the user and deletes the selected question from the database
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (selectedQuestionID == -1)
@@ -274,6 +242,7 @@ namespace QuizApplication
                 MessageBoxIcon.Warning
             );
 
+            // Abort deletion if the user clicks No
             if (result == DialogResult.No)
                 return;
 
@@ -312,15 +281,16 @@ namespace QuizApplication
 
         }
 
+        // Populates the input fields with the details of the selected question from the grid
         private void dgvQuestions_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            // التأكد أن الضغط كان على صف وليس على عنوان الأعمدة
+            // Ignore clicks on the column headers
             if (e.RowIndex < 0)
                 return;
 
             DataGridViewRow row = dgvQuestions.Rows[e.RowIndex];
 
-            // حفظ رقم السؤال المحدد
+            // Store the ID of the selected question for future operations
             selectedQuestionID = Convert.ToInt32(row.Cells["QuestionID"].Value);
 
             try
@@ -359,19 +329,27 @@ namespace QuizApplication
             }
         }
 
-        private void btnLogout_Click(object sender, EventArgs e)
-        {
+        // Prompts the user for confirmation before closing the dashboard
+        private void btnLogout_Click(object sender, EventArgs e) { 
             DialogResult result = MessageBox.Show(
-     "Are you sure you want to logout?",
-     "Confirm Logout",
-     MessageBoxButtons.YesNo,
-     MessageBoxIcon.Question
- );
+                "Are you sure you want to logout?",
+                "Confirm Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
 
             if (result == DialogResult.Yes)
             {
+                // Clear the global session data to ensure security
+                Helpers.Session.UserID = 0;
+                Helpers.Session.Username = null;
+                Helpers.Session.Role = null;
+
+                // Navigate back to the welcome screen
+                WelcomeScreen welcome = new WelcomeScreen();
+        welcome.Show();
+
                 this.Close();
-            }
-        }
+    }
+}
     }
 }

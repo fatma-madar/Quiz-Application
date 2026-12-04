@@ -30,19 +30,19 @@
         {
             this.components = new System.ComponentModel.Container();
             this.pnlHeader = new System.Windows.Forms.Panel();
+            this.lblTimer = new System.Windows.Forms.Label();
             this.btnBack = new System.Windows.Forms.Button();
             this.lblTestName = new System.Windows.Forms.Label();
             this.quizTimer = new System.Windows.Forms.Timer(this.components);
-            this.lblTimer = new System.Windows.Forms.Label();
             this.lblProgress = new System.Windows.Forms.Label();
             this.pnlQuestion = new System.Windows.Forms.Panel();
-            this.lblQuestionText = new System.Windows.Forms.Label();
-            this.rdoOption1 = new System.Windows.Forms.RadioButton();
-            this.rdoOption4 = new System.Windows.Forms.RadioButton();
-            this.rdoOption3 = new System.Windows.Forms.RadioButton();
-            this.rdoOption2 = new System.Windows.Forms.RadioButton();
-            this.button1 = new System.Windows.Forms.Button();
             this.btnNext = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.rdoOption2 = new System.Windows.Forms.RadioButton();
+            this.rdoOption3 = new System.Windows.Forms.RadioButton();
+            this.rdoOption4 = new System.Windows.Forms.RadioButton();
+            this.rdoOption1 = new System.Windows.Forms.RadioButton();
+            this.lblQuestionText = new System.Windows.Forms.Label();
             this.pnlHeader.SuspendLayout();
             this.pnlQuestion.SuspendLayout();
             this.SuspendLayout();
@@ -56,8 +56,19 @@
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(882, 70);
+            this.pnlHeader.Size = new System.Drawing.Size(932, 70);
             this.pnlHeader.TabIndex = 2;
+            // 
+            // lblTimer
+            // 
+            this.lblTimer.AutoSize = true;
+            this.lblTimer.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
+            this.lblTimer.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(69)))), ((int)(((byte)(95)))));
+            this.lblTimer.Location = new System.Drawing.Point(401, 27);
+            this.lblTimer.Name = "lblTimer";
+            this.lblTimer.Size = new System.Drawing.Size(49, 21);
+            this.lblTimer.TabIndex = 3;
+            this.lblTimer.Text = "0:60";
             // 
             // btnBack
             // 
@@ -66,7 +77,7 @@
             this.btnBack.FlatAppearance.BorderSize = 0;
             this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBack.ForeColor = System.Drawing.Color.White;
-            this.btnBack.Location = new System.Drawing.Point(764, 19);
+            this.btnBack.Location = new System.Drawing.Point(814, 19);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(80, 29);
             this.btnBack.TabIndex = 2;
@@ -88,17 +99,6 @@
             // quizTimer
             // 
             this.quizTimer.Interval = 1000;
-            // 
-            // lblTimer
-            // 
-            this.lblTimer.AutoSize = true;
-            this.lblTimer.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
-            this.lblTimer.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(69)))), ((int)(((byte)(95)))));
-            this.lblTimer.Location = new System.Drawing.Point(401, 27);
-            this.lblTimer.Name = "lblTimer";
-            this.lblTimer.Size = new System.Drawing.Size(49, 21);
-            this.lblTimer.TabIndex = 3;
-            this.lblTimer.Text = "3:00";
             // 
             // lblProgress
             // 
@@ -124,87 +124,8 @@
             this.pnlQuestion.Controls.Add(this.lblQuestionText);
             this.pnlQuestion.Location = new System.Drawing.Point(32, 139);
             this.pnlQuestion.Name = "pnlQuestion";
-            this.pnlQuestion.Size = new System.Drawing.Size(812, 363);
+            this.pnlQuestion.Size = new System.Drawing.Size(874, 487);
             this.pnlQuestion.TabIndex = 4;
-            // 
-            // lblQuestionText
-            // 
-            this.lblQuestionText.AutoSize = true;
-            this.lblQuestionText.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
-            this.lblQuestionText.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.lblQuestionText.Location = new System.Drawing.Point(40, 29);
-            this.lblQuestionText.Name = "lblQuestionText";
-            this.lblQuestionText.Size = new System.Drawing.Size(226, 17);
-            this.lblQuestionText.TabIndex = 0;
-            this.lblQuestionText.Text = "Question text will appear here...";
-            // 
-            // rdoOption1
-            // 
-            this.rdoOption1.AutoSize = true;
-            this.rdoOption1.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
-            this.rdoOption1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.rdoOption1.Location = new System.Drawing.Point(194, 68);
-            this.rdoOption1.Name = "rdoOption1";
-            this.rdoOption1.Size = new System.Drawing.Size(89, 21);
-            this.rdoOption1.TabIndex = 1;
-            this.rdoOption1.TabStop = true;
-            this.rdoOption1.Text = "Option 1";
-            this.rdoOption1.UseVisualStyleBackColor = true;
-            // 
-            // rdoOption4
-            // 
-            this.rdoOption4.AutoSize = true;
-            this.rdoOption4.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
-            this.rdoOption4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.rdoOption4.Location = new System.Drawing.Point(488, 169);
-            this.rdoOption4.Name = "rdoOption4";
-            this.rdoOption4.Size = new System.Drawing.Size(89, 21);
-            this.rdoOption4.TabIndex = 2;
-            this.rdoOption4.TabStop = true;
-            this.rdoOption4.Text = "Option 4";
-            this.rdoOption4.UseVisualStyleBackColor = true;
-            // 
-            // rdoOption3
-            // 
-            this.rdoOption3.AutoSize = true;
-            this.rdoOption3.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
-            this.rdoOption3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.rdoOption3.Location = new System.Drawing.Point(194, 169);
-            this.rdoOption3.Name = "rdoOption3";
-            this.rdoOption3.Size = new System.Drawing.Size(89, 21);
-            this.rdoOption3.TabIndex = 3;
-            this.rdoOption3.TabStop = true;
-            this.rdoOption3.Text = "Option 3";
-            this.rdoOption3.UseVisualStyleBackColor = true;
-            // 
-            // rdoOption2
-            // 
-            this.rdoOption2.AutoSize = true;
-            this.rdoOption2.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
-            this.rdoOption2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.rdoOption2.Location = new System.Drawing.Point(488, 68);
-            this.rdoOption2.Name = "rdoOption2";
-            this.rdoOption2.Size = new System.Drawing.Size(89, 21);
-            this.rdoOption2.TabIndex = 4;
-            this.rdoOption2.TabStop = true;
-            this.rdoOption2.Text = "Option 2";
-            this.rdoOption2.UseVisualStyleBackColor = true;
-            // 
-            // button1
-            // 
-            this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(69)))), ((int)(((byte)(95)))));
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(454, 249);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(123, 43);
-            this.button1.TabIndex = 5;
-            this.button1.Text = "Finish Quiz";
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.btnFinish_Click);
             // 
             // btnNext
             // 
@@ -214,7 +135,7 @@
             this.btnNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNext.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
             this.btnNext.ForeColor = System.Drawing.Color.White;
-            this.btnNext.Location = new System.Drawing.Point(194, 249);
+            this.btnNext.Location = new System.Drawing.Point(228, 319);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(121, 43);
             this.btnNext.TabIndex = 6;
@@ -222,12 +143,91 @@
             this.btnNext.UseVisualStyleBackColor = false;
             this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
             // 
+            // button1
+            // 
+            this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(69)))), ((int)(((byte)(95)))));
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
+            this.button1.ForeColor = System.Drawing.Color.White;
+            this.button1.Location = new System.Drawing.Point(488, 319);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(123, 43);
+            this.button1.TabIndex = 5;
+            this.button1.Text = "Finish Quiz";
+            this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.btnFinish_Click);
+            // 
+            // rdoOption2
+            // 
+            this.rdoOption2.AutoSize = true;
+            this.rdoOption2.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
+            this.rdoOption2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
+            this.rdoOption2.Location = new System.Drawing.Point(522, 108);
+            this.rdoOption2.Name = "rdoOption2";
+            this.rdoOption2.Size = new System.Drawing.Size(89, 21);
+            this.rdoOption2.TabIndex = 4;
+            this.rdoOption2.TabStop = true;
+            this.rdoOption2.Text = "Option 2";
+            this.rdoOption2.UseVisualStyleBackColor = true;
+            // 
+            // rdoOption3
+            // 
+            this.rdoOption3.AutoSize = true;
+            this.rdoOption3.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
+            this.rdoOption3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
+            this.rdoOption3.Location = new System.Drawing.Point(228, 209);
+            this.rdoOption3.Name = "rdoOption3";
+            this.rdoOption3.Size = new System.Drawing.Size(89, 21);
+            this.rdoOption3.TabIndex = 3;
+            this.rdoOption3.TabStop = true;
+            this.rdoOption3.Text = "Option 3";
+            this.rdoOption3.UseVisualStyleBackColor = true;
+            // 
+            // rdoOption4
+            // 
+            this.rdoOption4.AutoSize = true;
+            this.rdoOption4.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
+            this.rdoOption4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
+            this.rdoOption4.Location = new System.Drawing.Point(522, 209);
+            this.rdoOption4.Name = "rdoOption4";
+            this.rdoOption4.Size = new System.Drawing.Size(89, 21);
+            this.rdoOption4.TabIndex = 2;
+            this.rdoOption4.TabStop = true;
+            this.rdoOption4.Text = "Option 4";
+            this.rdoOption4.UseVisualStyleBackColor = true;
+            // 
+            // rdoOption1
+            // 
+            this.rdoOption1.AutoSize = true;
+            this.rdoOption1.Font = new System.Drawing.Font("Tahoma", 8F, System.Drawing.FontStyle.Bold);
+            this.rdoOption1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
+            this.rdoOption1.Location = new System.Drawing.Point(228, 108);
+            this.rdoOption1.Name = "rdoOption1";
+            this.rdoOption1.Size = new System.Drawing.Size(89, 21);
+            this.rdoOption1.TabIndex = 1;
+            this.rdoOption1.TabStop = true;
+            this.rdoOption1.Text = "Option 1";
+            this.rdoOption1.UseVisualStyleBackColor = true;
+            // 
+            // lblQuestionText
+            // 
+            this.lblQuestionText.AutoSize = true;
+            this.lblQuestionText.Font = new System.Drawing.Font("Tahoma", 10F, System.Drawing.FontStyle.Bold);
+            this.lblQuestionText.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
+            this.lblQuestionText.Location = new System.Drawing.Point(40, 29);
+            this.lblQuestionText.Name = "lblQuestionText";
+            this.lblQuestionText.Size = new System.Drawing.Size(283, 21);
+            this.lblQuestionText.TabIndex = 0;
+            this.lblQuestionText.Text = "Question text will appear here...";
+            // 
             // QuizForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(236)))));
-            this.ClientSize = new System.Drawing.Size(882, 553);
+            this.ClientSize = new System.Drawing.Size(932, 653);
             this.Controls.Add(this.pnlQuestion);
             this.Controls.Add(this.lblProgress);
             this.Controls.Add(this.pnlHeader);

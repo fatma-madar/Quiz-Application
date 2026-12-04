@@ -1,78 +1,77 @@
 ﻿using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 using System.Data.SqlClient;
 
 namespace QuizApplication
 {
+    // Displays the logged-in student's past quiz attempts and their results
     public partial class ScoreHistoryForm : Form
     {
+        // Initializes the score history form components
         public ScoreHistoryForm()
         {
             InitializeComponent();
         }
 
-        private void pnlActions_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void lblQuote_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblGreeting_Click(object sender, EventArgs e)
-        {
-
-        }
-
+        // Loads the student's score history from the database and formats the DataGridView
         private void ScoreHistoryForm_Load(object sender, EventArgs e)
         {
-            // 1. تطبيق ألوان الجدول (Flat Design)
-            dgvScores.BackgroundColor = System.Drawing.ColorTranslator.FromHtml("#D0E8F2");
-            dgvScores.EnableHeadersVisualStyles = false; // مهم جداً لتطبيق لون الهيدر المخصص
-            dgvScores.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.ColorTranslator.FromHtml("#2B3467");
-            dgvScores.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
-            dgvScores.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            dgvScores.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 10F);
-            dgvScores.DefaultCellStyle.ForeColor = System.Drawing.ColorTranslator.FromHtml("#2B3467");
+            // Apply custom styling to the DataGridView headers and cells
+            dgvScores.BackgroundColor = ColorTranslator.FromHtml("#D0E8F2");
+            dgvScores.EnableHeadersVisualStyles = false;
+            dgvScores.ColumnHeadersDefaultCellStyle.BackColor = ColorTranslator.FromHtml("#2B3467");
+            dgvScores.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvScores.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            dgvScores.DefaultCellStyle.Font = new Font("Segoe UI", 10F);
+            dgvScores.DefaultCellStyle.ForeColor = ColorTranslator.FromHtml("#2B3467");
 
-            // 2. جلب البيانات من قاعدة البيانات
-            using (SqlConnection con = Helpers.DBConnection.GetConnection())
+            // Disable adding or deleting rows and set the grid to read-only mode
+            dgvScores.AllowUserToAddRows = false;
+            dgvScores.AllowUserToDeleteRows = false;
+            dgvScores.ReadOnly = true;
+            dgvScores.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvScores.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvScores.MultiSelect = false;
+
+            using (SqlConnection con = DBConnection.GetConnection())
             {
-                // استعلام يجلب النتائج الخاصة بالطالبة الحالية فقط (باستخدام Session.UserID)
-                // نربط جدول Scores بجدول Tests لجلب اسم الاختبار
+                // Query to retrieve past quiz attempts for the current user
                 string query = @"
-        SELECT s.AttemptDate AS [Attempt Date], 
-               t.TestName AS [Test Name], 
-               s.ScoreValue AS [Score], 
-               s.TotalQuestions AS [Total Questions],
-               CASE WHEN s.ScoreValue >= (s.TotalQuestions / 2) THEN 'Passed ✅' ELSE 'Failed ❌' END AS [Status]
-        FROM Scores s
-        INNER JOIN Tests t ON s.TestID = t.TestID
-        WHERE s.UserID = @UserID
-        ORDER BY s.AttemptDate DESC";
+                    SELECT AttemptDate AS [Date], 
+                           Score AS [Score], 
+                           TotalQuestions AS [Total],
+                           CASE WHEN Score >= (TotalQuestions / 2) THEN 'PASSED' ELSE 'FAILED' END AS [Status]
+                    FROM Scores
+                    WHERE UserID = @UserID
+                    ORDER BY AttemptDate DESC";
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
+                    // Pass the current user's ID to the query parameter
                     cmd.Parameters.AddWithValue("@UserID", Helpers.Session.UserID);
 
                     try
                     {
                         con.Open();
+                        DataTable dt = new DataTable();
                         using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
                         {
-                            DataTable dt = new DataTable();
-                            adapter.Fill(dt); 
-
-                            dgvScores.DataSource = dt; 
+                            // Fill the DataTable with the query results and bind it to the grid
+                            adapter.Fill(dt);
                         }
 
-                        // التحقق إذا لم توجد نتائج
-                        if (dgvScores.Rows.Count == 0)
+                        dgvScores.DataSource = dt;
+
+                        // Apply color coding to the status column based on pass or fail result
+                        foreach (DataGridViewRow row in dgvScores.Rows)
                         {
-                            lblInfo.Text = "You haven't taken any quizzes yet. Start a new quiz!";
+                            string status = row.Cells["Status"].Value?.ToString();
+                            if (status == "PASSED")
+                                row.Cells["Status"].Style.ForeColor = ColorTranslator.FromHtml("#2E7D32");
+                            else
+                                row.Cells["Status"].Style.ForeColor = ColorTranslator.FromHtml("#EB455F");
                         }
                     }
                     catch (Exception ex)
@@ -84,17 +83,12 @@ namespace QuizApplication
             }
         }
 
+        // Navigates back to the student dashboard and closes the current form
         private void btnBack_Click(object sender, EventArgs e)
         {
-            // إغلاق هذه الشاشة والعودة للوحة التحكم
             StudentDashboardForm dashboard = new StudentDashboardForm();
             dashboard.Show();
             this.Close();
-        }
-
-        private void lblInfo_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

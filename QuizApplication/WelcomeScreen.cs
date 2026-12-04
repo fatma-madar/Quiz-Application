@@ -10,8 +10,10 @@ using System.Windows.Forms;
 
 namespace QuizApplication
 {
+    // Entry point of the application allowing users to choose between student and admin portals
     public partial class WelcomeScreen : Form
     {
+        // Initializes the welcome screen and centers its main panel on the form
         public WelcomeScreen()
         {
             InitializeComponent();
@@ -19,72 +21,32 @@ namespace QuizApplication
 
         }
 
+        // Opens the login form for the specified role and returns to this screen when closed
         private void OpenLoginForm(string role)
         {
-            LoginForm loginForm = new LoginForm(role);
+            LoginForm loginForm = new LoginForm();
 
+            // Re-show the welcome screen when the login form is closed
             loginForm.FormClosed += (s, args) => this.Show();
 
             this.Hide();
             loginForm.Show();
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-           
-        }
-
-        private void label1_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void welcome_Click(object sender, EventArgs e)
-        {
-
-        }
-
-
-        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void lblWelcome_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void tableLayoutPanel1_Paint_1(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void WelcomeScreen_Resize(object sender, EventArgs e)
-        {
-            
-        }
-
-        private void WelcomeScreenPanel_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
+        // Opens the login form configured for the student portal
         private void btnStudentContinue_Click(object sender, EventArgs e)
         {
-            OpenLoginForm("Student");
-
+            LoginForm loginForm = new LoginForm("Student");
+            loginForm.Show();
+            this.Hide();
         }
 
+        // Opens the login form configured for the admin portal
         private void btnAdminContinue_Click(object sender, EventArgs e)
         {
-            OpenLoginForm("Admin");
-
+            LoginForm loginForm = new LoginForm("Admin");
+            loginForm.Show();
+            this.Hide();
         }
     }
 }

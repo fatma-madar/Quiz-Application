@@ -16,7 +16,7 @@ namespace QuizApplication
         private DataTable quizQuestions;
         private int currentQuestionIndex = 0;
         private int totalQuestions = 0;
-        private int timeRemainingSeconds = 120;
+        private int timeRemainingSeconds = 60;
         private int timeTakenSeconds = 0;
         private int score = 0;
         private Dictionary<int, string> studentAnswers = new Dictionary<int, string>();
@@ -26,12 +26,13 @@ namespace QuizApplication
             InitializeComponent();
         }
 
-        // Loads the form and initializes the timer and first question
+        // Initializes the quiz form, loads questions, and starts the countdown timer
         private void QuizForm_Load(object sender, EventArgs e)
         {
             LoadQuestions();
             ShowQuestion();
 
+            // Configure the timer to tick every second
             quizTimer.Interval = 1000;
             quizTimer.Tick += quizTimer_Tick;
             quizTimer.Start();
@@ -39,10 +40,10 @@ namespace QuizApplication
             UpdateTimerDisplay();
         }
 
-        // Fetches 5 random questions from the database
+        // Fetches 5 random questions from the database and populates the DataTable
         private void LoadQuestions()
         {
-            using (SqlConnection con = Helpers.DBConnection.GetConnection())
+            using (SqlConnection con = DBConnection.GetConnection())
             {
                 string query = "SELECT TOP 5 QuestionID, QuestionText, OptionA, OptionB, OptionC, OptionD, CorrectOption FROM Questions ORDER BY NEWID()";
 
@@ -57,6 +58,7 @@ namespace QuizApplication
 
                         totalQuestions = quizQuestions.Rows.Count;
 
+                        // Close the form if no questions are available in the database
                         if (totalQuestions == 0)
                         {
                             MessageBox.Show("No questions found in the database!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -71,7 +73,7 @@ namespace QuizApplication
             }
         }
 
-        // Displays the current question and its options on the UI
+        // Displays the text and options for the current question on the UI
         private void ShowQuestion()
         {
             if (currentQuestionIndex < totalQuestions)
@@ -85,6 +87,7 @@ namespace QuizApplication
                 rdoOption3.Text = row["OptionC"].ToString();
                 rdoOption4.Text = row["OptionD"].ToString();
 
+                // Reset all radio buttons to unchecked for the new question
                 rdoOption1.Checked = false;
                 rdoOption2.Checked = false;
                 rdoOption3.Checked = false;
@@ -94,13 +97,14 @@ namespace QuizApplication
             }
         }
 
-        // Saves the student's selected answer as a letter (A/B/C/D)
+        // Records the student's selected answer for the current question in the dictionary
         private void SaveStudentAnswer()
         {
-            if (currentQuestionIndex >= totalQuestions) return; // <-- أضيفي هذا السطر فقط
+            if (currentQuestionIndex >= totalQuestions) return;
 
             string selectedOption = "";
 
+            // Map the selected radio button to its corresponding option letter
             if (rdoOption1.Checked) selectedOption = "A";
             else if (rdoOption2.Checked) selectedOption = "B";
             else if (rdoOption3.Checked) selectedOption = "C";
@@ -108,6 +112,7 @@ namespace QuizApplication
 
             int questionID = Convert.ToInt32(quizQuestions.Rows[currentQuestionIndex]["QuestionID"]);
 
+            // Update the answer if it already exists, otherwise add it to the dictionary
             if (studentAnswers.ContainsKey(questionID))
             {
                 studentAnswers[questionID] = selectedOption;
@@ -118,7 +123,7 @@ namespace QuizApplication
             }
         }
 
-        // Moves to the next question or disables the Next button at the end
+        // Advances to the next question or disables the button when the last question is reached
         private void btnNext_Click(object sender, EventArgs e)
         {
             SaveStudentAnswer();
@@ -136,13 +141,28 @@ namespace QuizApplication
             }
         }
 
-        // Handles the timer tick event every second
+        // Decrements the remaining time, updates the display, and auto-submits when time runs out
         private void quizTimer_Tick(object sender, EventArgs e)
         {
             timeTakenSeconds++;
             timeRemainingSeconds--;
             UpdateTimerDisplay();
 
+            // Warn the user when 30 seconds remain
+            if (timeRemainingSeconds == 30)
+            {
+                MessageBox.Show("Only 30 seconds remaining!", "Warning",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
+            // Warn the user when 10 seconds remain
+            if (timeRemainingSeconds == 10)
+            {
+                MessageBox.Show("Only 10 seconds left! Hurry up!", "Warning",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
+            // Stop the timer and submit the quiz automatically when time reaches zero
             if (timeRemainingSeconds <= 0)
             {
                 quizTimer.Stop();
@@ -152,20 +172,34 @@ namespace QuizApplication
             }
         }
 
-        // Updates the timer label and changes color when less than a minute remains
+        // Updates the timer label text and changes its color based on the remaining time
         private void UpdateTimerDisplay()
         {
             int minutes = timeRemainingSeconds / 60;
             int seconds = timeRemainingSeconds % 60;
-            lblTimer.Text = $"⏱️ {minutes:D2}:{seconds:D2}";
+            lblTimer.Text = $" {minutes:D2}:{seconds:D2}";
 
-            if (timeRemainingSeconds < 60)
+            // Change timer color to red and bold when less than 30 seconds remain
+            if (timeRemainingSeconds < 30)
             {
-                lblTimer.ForeColor = System.Drawing.Color.Red;
+                lblTimer.ForeColor = Color.Red;
+                lblTimer.Font = new Font(lblTimer.Font, FontStyle.Bold);
+            }
+            // Change timer color to orange when less than 45 seconds remain
+            else if (timeRemainingSeconds < 45)
+            {
+                lblTimer.ForeColor = Color.Orange;
+                lblTimer.Font = new Font(lblTimer.Font, FontStyle.Regular);
+            }
+            // Default white color for normal time remaining
+            else
+            {
+                lblTimer.ForeColor = Color.White;
+                lblTimer.Font = new Font(lblTimer.Font, FontStyle.Regular);
             }
         }
 
-        // Confirms with the user before finishing the quiz manually
+        // Prompts the user for confirmation before manually submitting the quiz
         private void btnFinish_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show("Are you sure you want to finish the quiz?",
@@ -178,7 +212,7 @@ namespace QuizApplication
             }
         }
 
-        // Calculates score, saves it to the database, and opens the ResultForm
+        // Calculates the final score, saves it to the database, and displays the result form
         private void FinishQuiz()
         {
             SaveStudentAnswer();
@@ -193,6 +227,7 @@ namespace QuizApplication
                 if (questionRow.Length > 0)
                 {
                     string correctOption = questionRow[0]["CorrectOption"].ToString().Trim();
+                    // Increment score only if the selected option matches the correct option
                     if (!string.IsNullOrEmpty(selectedOption) && selectedOption == correctOption)
                     {
                         score++;
@@ -202,11 +237,12 @@ namespace QuizApplication
 
             try
             {
-                using (SqlConnection con = Helpers.DBConnection.GetConnection())
+                using (SqlConnection con = DBConnection.GetConnection())
                 {
                     string insertQuery = "INSERT INTO Scores (UserID, Score, TotalQuestions, AttemptDate) VALUES (@UserID, @Score, @Total, @Date)";
                     using (SqlCommand cmd = new SqlCommand(insertQuery, con))
                     {
+                        // Use the current user's ID from the session to link the score
                         cmd.Parameters.AddWithValue("@UserID", Helpers.Session.UserID);
                         cmd.Parameters.AddWithValue("@Score", score);
                         cmd.Parameters.AddWithValue("@Total", totalQuestions);
@@ -222,6 +258,7 @@ namespace QuizApplication
                 MessageBox.Show("Error saving score: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
+            // Pass the calculated statistics to the result form and display it
             ResultForm resultForm = new ResultForm();
             resultForm.Score = score;
             resultForm.TotalQuestions = totalQuestions;
@@ -231,7 +268,7 @@ namespace QuizApplication
             this.Close();
         }
 
-        // Returns to the student dashboard
+        // Stops the timer and returns the user to the student dashboard without saving the score
         private void btnBack_Click(object sender, EventArgs e)
         {
             quizTimer.Stop();
@@ -239,5 +276,6 @@ namespace QuizApplication
             dashboard.Show();
             this.Close();
         }
+
     }
 }

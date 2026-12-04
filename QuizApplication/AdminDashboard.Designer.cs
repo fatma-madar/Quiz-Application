@@ -128,7 +128,6 @@
             this.pnlMain.Name = "pnlMain";
             this.pnlMain.Size = new System.Drawing.Size(982, 930);
             this.pnlMain.TabIndex = 1;
-            this.pnlMain.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlMain_Paint);
             // 
             // lblDashboard
             // 
@@ -140,7 +139,6 @@
             this.lblDashboard.Size = new System.Drawing.Size(318, 38);
             this.lblDashboard.TabIndex = 0;
             this.lblDashboard.Text = "Question Management";
-            this.lblDashboard.Click += new System.EventHandler(this.lblDashboard_Click);
             // 
             // lblAddQues
             // 
@@ -226,7 +224,6 @@
             this.txtQuestion.Name = "txtQuestion";
             this.txtQuestion.Size = new System.Drawing.Size(579, 47);
             this.txtQuestion.TabIndex = 7;
-            this.txtQuestion.TextChanged += new System.EventHandler(this.txtQuestion_TextChanged);
             // 
             // txtOptionA
             // 
@@ -235,7 +232,6 @@
             this.txtOptionA.Name = "txtOptionA";
             this.txtOptionA.Size = new System.Drawing.Size(261, 40);
             this.txtOptionA.TabIndex = 8;
-            this.txtOptionA.TextChanged += new System.EventHandler(this.txtOptionA_TextChanged);
             // 
             // txtOptionD
             // 
@@ -244,7 +240,6 @@
             this.txtOptionD.Name = "txtOptionD";
             this.txtOptionD.Size = new System.Drawing.Size(261, 40);
             this.txtOptionD.TabIndex = 9;
-            this.txtOptionD.TextChanged += new System.EventHandler(this.textBox3_TextChanged);
             // 
             // txtOptionC
             // 
@@ -253,7 +248,6 @@
             this.txtOptionC.Name = "txtOptionC";
             this.txtOptionC.Size = new System.Drawing.Size(261, 36);
             this.txtOptionC.TabIndex = 10;
-            this.txtOptionC.TextChanged += new System.EventHandler(this.txtOptionC_TextChanged);
             // 
             // txtOptionB
             // 
@@ -262,7 +256,6 @@
             this.txtOptionB.Name = "txtOptionB";
             this.txtOptionB.Size = new System.Drawing.Size(261, 40);
             this.txtOptionB.TabIndex = 11;
-            this.txtOptionB.TextChanged += new System.EventHandler(this.txtOptionB_TextChanged);
             // 
             // cmbCorrectOption
             // 
@@ -277,7 +270,6 @@
             this.cmbCorrectOption.Name = "cmbCorrectOption";
             this.cmbCorrectOption.Size = new System.Drawing.Size(579, 31);
             this.cmbCorrectOption.TabIndex = 12;
-            this.cmbCorrectOption.SelectedIndexChanged += new System.EventHandler(this.cmbCorrectOption_SelectedIndexChanged);
             // 
             // btnAddQues
             // 
