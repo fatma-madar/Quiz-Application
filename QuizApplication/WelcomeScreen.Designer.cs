@@ -29,61 +29,62 @@
         private void InitializeComponent()
         {
             this.lblAdminPortal = new System.Windows.Forms.Label();
-            this.AdminPortalBtn = new System.Windows.Forms.Button();
-            this.StudentPortalBtn = new System.Windows.Forms.Button();
+            this.btnAdminContinue = new System.Windows.Forms.Button();
+            this.btnStudentContinue = new System.Windows.Forms.Button();
             this.lblAdminSubtitle = new System.Windows.Forms.Label();
             this.lblStudentSubtitle = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.lblWelcome = new System.Windows.Forms.Label();
             this.lblStudentPortal = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.btnsPanel = new System.Windows.Forms.Panel();
-            this.btnsPanel.SuspendLayout();
+            this.WellcomScreenPanel = new System.Windows.Forms.Panel();
+            this.WellcomScreenPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblAdminPortal
             // 
             this.lblAdminPortal.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAdminPortal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.lblAdminPortal.Location = new System.Drawing.Point(51, 18);
+            this.lblAdminPortal.Location = new System.Drawing.Point(65, 262);
             this.lblAdminPortal.Name = "lblAdminPortal";
             this.lblAdminPortal.Size = new System.Drawing.Size(253, 59);
             this.lblAdminPortal.TabIndex = 3;
             this.lblAdminPortal.Text = "Admin Portal";
             this.lblAdminPortal.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // AdminPortalBtn
+            // btnAdminContinue
             // 
-            this.AdminPortalBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(121)))), ((int)(((byte)(163)))), ((int)(((byte)(177)))));
-            this.AdminPortalBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.AdminPortalBtn.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdminPortalBtn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(236)))));
-            this.AdminPortalBtn.Location = new System.Drawing.Point(3, 133);
-            this.AdminPortalBtn.Name = "AdminPortalBtn";
-            this.AdminPortalBtn.Size = new System.Drawing.Size(346, 53);
-            this.AdminPortalBtn.TabIndex = 5;
-            this.AdminPortalBtn.Text = "Continue";
-            this.AdminPortalBtn.UseVisualStyleBackColor = false;
-            this.AdminPortalBtn.Click += new System.EventHandler(this.button1_Click);
+            this.btnAdminContinue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(121)))), ((int)(((byte)(163)))), ((int)(((byte)(177)))));
+            this.btnAdminContinue.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAdminContinue.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAdminContinue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(236)))));
+            this.btnAdminContinue.Location = new System.Drawing.Point(19, 419);
+            this.btnAdminContinue.Name = "btnAdminContinue";
+            this.btnAdminContinue.Size = new System.Drawing.Size(346, 53);
+            this.btnAdminContinue.TabIndex = 5;
+            this.btnAdminContinue.Text = "Continue";
+            this.btnAdminContinue.UseVisualStyleBackColor = false;
+            this.btnAdminContinue.Click += new System.EventHandler(this.btnAdminContinue_Click);
             // 
-            // StudentPortalBtn
+            // btnStudentContinue
             // 
-            this.StudentPortalBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(121)))), ((int)(((byte)(163)))), ((int)(((byte)(177)))));
-            this.StudentPortalBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.StudentPortalBtn.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.StudentPortalBtn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(236)))));
-            this.StudentPortalBtn.Location = new System.Drawing.Point(529, 133);
-            this.StudentPortalBtn.Name = "StudentPortalBtn";
-            this.StudentPortalBtn.Size = new System.Drawing.Size(346, 53);
-            this.StudentPortalBtn.TabIndex = 6;
-            this.StudentPortalBtn.Text = "Continue";
-            this.StudentPortalBtn.UseVisualStyleBackColor = false;
+            this.btnStudentContinue.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(121)))), ((int)(((byte)(163)))), ((int)(((byte)(177)))));
+            this.btnStudentContinue.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStudentContinue.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnStudentContinue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(236)))));
+            this.btnStudentContinue.Location = new System.Drawing.Point(529, 419);
+            this.btnStudentContinue.Name = "btnStudentContinue";
+            this.btnStudentContinue.Size = new System.Drawing.Size(346, 53);
+            this.btnStudentContinue.TabIndex = 6;
+            this.btnStudentContinue.Text = "Continue";
+            this.btnStudentContinue.UseVisualStyleBackColor = false;
+            this.btnStudentContinue.Click += new System.EventHandler(this.btnStudentContinue_Click);
             // 
             // lblAdminSubtitle
             // 
             this.lblAdminSubtitle.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAdminSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.lblAdminSubtitle.Location = new System.Drawing.Point(-38, 84);
+            this.lblAdminSubtitle.Location = new System.Drawing.Point(-37, 371);
             this.lblAdminSubtitle.Name = "lblAdminSubtitle";
             this.lblAdminSubtitle.Size = new System.Drawing.Size(428, 31);
             this.lblAdminSubtitle.TabIndex = 7;
@@ -94,7 +95,7 @@
             // 
             this.lblStudentSubtitle.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStudentSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.lblStudentSubtitle.Location = new System.Drawing.Point(481, 81);
+            this.lblStudentSubtitle.Location = new System.Drawing.Point(482, 368);
             this.lblStudentSubtitle.Name = "lblStudentSubtitle";
             this.lblStudentSubtitle.Size = new System.Drawing.Size(425, 37);
             this.lblStudentSubtitle.TabIndex = 8;
@@ -107,9 +108,9 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.lblSubtitle.Location = new System.Drawing.Point(265, 86);
+            this.lblSubtitle.Location = new System.Drawing.Point(205, 83);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(452, 53);
+            this.lblSubtitle.Size = new System.Drawing.Size(482, 53);
             this.lblSubtitle.TabIndex = 2;
             this.lblSubtitle.Text = "Test Your Knowledge, Challenge Yourself";
             this.lblSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -121,9 +122,9 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblWelcome.Font = new System.Drawing.Font("Segoe UI Semibold", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblWelcome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.lblWelcome.Location = new System.Drawing.Point(379, 171);
+            this.lblWelcome.Location = new System.Drawing.Point(319, 178);
             this.lblWelcome.Name = "lblWelcome";
-            this.lblWelcome.Size = new System.Drawing.Size(217, 44);
+            this.lblWelcome.Size = new System.Drawing.Size(247, 44);
             this.lblWelcome.TabIndex = 2;
             this.lblWelcome.Text = "Welcome!";
             this.lblWelcome.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -133,7 +134,7 @@
             // 
             this.lblStudentPortal.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStudentPortal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.lblStudentPortal.Location = new System.Drawing.Point(545, 10);
+            this.lblStudentPortal.Location = new System.Drawing.Point(550, 254);
             this.lblStudentPortal.Name = "lblStudentPortal";
             this.lblStudentPortal.Size = new System.Drawing.Size(289, 74);
             this.lblStudentPortal.TabIndex = 4;
@@ -146,27 +147,30 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(52)))), ((int)(((byte)(103)))));
-            this.lblTitle.Location = new System.Drawing.Point(230, 27);
+            this.lblTitle.Location = new System.Drawing.Point(174, 24);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(510, 59);
+            this.lblTitle.Size = new System.Drawing.Size(540, 59);
             this.lblTitle.TabIndex = 10;
             this.lblTitle.Text = "Quiz Application";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // btnsPanel
+            // WellcomScreenPanel
             // 
-            this.btnsPanel.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.btnsPanel.BackColor = System.Drawing.Color.Transparent;
-            this.btnsPanel.Controls.Add(this.lblAdminPortal);
-            this.btnsPanel.Controls.Add(this.lblAdminSubtitle);
-            this.btnsPanel.Controls.Add(this.StudentPortalBtn);
-            this.btnsPanel.Controls.Add(this.lblStudentSubtitle);
-            this.btnsPanel.Controls.Add(this.AdminPortalBtn);
-            this.btnsPanel.Controls.Add(this.lblStudentPortal);
-            this.btnsPanel.Location = new System.Drawing.Point(32, 267);
-            this.btnsPanel.Name = "btnsPanel";
-            this.btnsPanel.Size = new System.Drawing.Size(878, 291);
-            this.btnsPanel.TabIndex = 11;
+            this.WellcomScreenPanel.BackColor = System.Drawing.Color.Transparent;
+            this.WellcomScreenPanel.Controls.Add(this.lblAdminPortal);
+            this.WellcomScreenPanel.Controls.Add(this.lblTitle);
+            this.WellcomScreenPanel.Controls.Add(this.lblAdminSubtitle);
+            this.WellcomScreenPanel.Controls.Add(this.lblSubtitle);
+            this.WellcomScreenPanel.Controls.Add(this.lblWelcome);
+            this.WellcomScreenPanel.Controls.Add(this.btnStudentContinue);
+            this.WellcomScreenPanel.Controls.Add(this.lblStudentSubtitle);
+            this.WellcomScreenPanel.Controls.Add(this.btnAdminContinue);
+            this.WellcomScreenPanel.Controls.Add(this.lblStudentPortal);
+            this.WellcomScreenPanel.Location = new System.Drawing.Point(32, 31);
+            this.WellcomScreenPanel.Name = "WellcomScreenPanel";
+            this.WellcomScreenPanel.Size = new System.Drawing.Size(908, 692);
+            this.WellcomScreenPanel.TabIndex = 11;
+            this.WellcomScreenPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.WelcomeScreenPanel_Paint);
             // 
             // WelcomeScreen
             // 
@@ -174,32 +178,29 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(236)))));
             this.ClientSize = new System.Drawing.Size(982, 753);
-            this.Controls.Add(this.btnsPanel);
-            this.Controls.Add(this.lblTitle);
-            this.Controls.Add(this.lblWelcome);
-            this.Controls.Add(this.lblSubtitle);
-            this.MinimumSize = new System.Drawing.Size(1000, 800);
+            this.Controls.Add(this.WellcomScreenPanel);
+            this.MinimumSize = new System.Drawing.Size(950, 700);
             this.Name = "WelcomeScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quiz Application";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.Resize += new System.EventHandler(this.WelcomeScreen_Resize);
-            this.btnsPanel.ResumeLayout(false);
+            this.WellcomScreenPanel.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
 
         #endregion
         private System.Windows.Forms.Label lblAdminPortal;
-        private System.Windows.Forms.Button AdminPortalBtn;
+        private System.Windows.Forms.Button btnAdminContinue;
         private System.Windows.Forms.Label lblAdminSubtitle;
         private System.Windows.Forms.Label lblStudentSubtitle;
-        private System.Windows.Forms.Button StudentPortalBtn;
+        private System.Windows.Forms.Button btnStudentContinue;
         private System.Windows.Forms.Label lblSubtitle;
         private System.Windows.Forms.Label lblWelcome;
         private System.Windows.Forms.Label lblStudentPortal;
         private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Panel btnsPanel;
+        private System.Windows.Forms.Panel WellcomScreenPanel;
     }
 }
 

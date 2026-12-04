@@ -15,6 +15,18 @@ namespace QuizApplication
         public WelcomeScreen()
         {
             InitializeComponent();
+            FormHelper.KeepCentered(this, WellcomScreenPanel);
+
+        }
+
+        private void OpenLoginForm(string role)
+        {
+            LoginForm loginForm = new LoginForm(role);
+
+            loginForm.FormClosed += (s, args) => this.Show();
+
+            this.Hide();
+            loginForm.Show();
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -24,8 +36,7 @@ namespace QuizApplication
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            btnsPanel.Left = (this.ClientSize.Width - btnsPanel.Width) / 2;
- 
+           
         }
 
         private void label1_Click_1(object sender, EventArgs e)
@@ -38,10 +49,6 @@ namespace QuizApplication
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
         {
@@ -60,7 +67,24 @@ namespace QuizApplication
 
         private void WelcomeScreen_Resize(object sender, EventArgs e)
         {
-            btnsPanel.Left = (this.ClientSize.Width - btnsPanel.Width) / 2;
+            
+        }
+
+        private void WelcomeScreenPanel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnStudentContinue_Click(object sender, EventArgs e)
+        {
+            OpenLoginForm("Student");
+
+        }
+
+        private void btnAdminContinue_Click(object sender, EventArgs e)
+        {
+            OpenLoginForm("Admin");
+
         }
     }
 }
